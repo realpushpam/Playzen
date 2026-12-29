@@ -1,0 +1,56 @@
+name: Extract and Build APK
+on:
+  workflow_dispatch:
+  push:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Zip extract karo aur faltu folder hatao
+        run: |
+          shopt -s nullglob
+          zips=(*.zip)
+          if [ ${#zips[@]} -gt 0 ]; then
+            tmp=$(mktemp -d)
+            unzip -q "${zips[0]}" -d "$tmp"
+            g=$(find "$tmp" -name gradlew | head -n 1)
+          elif [ ! -f gradlew ]; then
+            g=$(find . -name gradlew -not -path './.git/*' | head -n 1)
+          else
+            echo "Files pehle se sahi jagah par hain"; exit 0
+          fi
+          [ -n "$g" ] || { echo "gradlew file nahi mili"; exit 1; }
+          src=$(dirname "$g")
+          rsync -a --exclude='.git/' --exclude='.github/workflows/' "$src/" ./
+          if [ ${#zips[@]} -gt 0 ]; then
+            rm -- "${zips[0]}"
+          else
+            top=${src#./}
+            rm -rf -- "./${top%%/*}"
+          fi
+          chmod +x gradlew
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "Files sahi jagah par rakhi"
+          git push
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: APK banao
+        run: chmod +x gradlew && ./gradlew assembleDebug
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Playzen-apk
+          path: app/build/outputs/apk/debug/*.apk
