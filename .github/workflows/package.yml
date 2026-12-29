@@ -1,0 +1,46 @@
+name: Package naam badlo
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  rename:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Package aur namespace badlo
+        run: |
+          cat > "$RUNNER_TEMP/pkg.py" <<'PY'
+          import os, subprocess
+          PAIRS = [(b'dev.anilbeesetti.nextplayer', b'dev.realpushpam.playzen'),
+                   (b'dev/anilbeesetti/nextplayer', b'dev/realpushpam/playzen')]
+
+          def change(data):
+              for old, new in PAIRS:
+                  data = data.replace(old, new)
+              return data
+
+          files = subprocess.check_output(['git', 'ls-files', '-z']).split(b'\0')
+          for path in filter(None, files):
+              if path.startswith(b'.github/') or os.path.islink(path):
+                  continue
+              with open(path, 'rb') as f:
+                  data = f.read()
+              if b'\0' not in data and change(data) != data:
+                  with open(path, 'wb') as f:
+                      f.write(change(data))
+              if change(path) != path:
+                  os.renames(path, change(path))
+          PY
+          python3 "$RUNNER_TEMP/pkg.py"
+
+      - name: Commit karo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git diff --cached --quiet || git commit -m "Package naam dev.realpushpam.playzen"
+          git push
