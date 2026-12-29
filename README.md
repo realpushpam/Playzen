@@ -48,12 +48,6 @@ Video support depends on the device. SSA/ASS styling is limited.
 ```
 
 APK files are created in `app/build/outputs/apk/debug/`. Most recent phones use `arm64-v8a`.
-
-## 🔌 For developers
-
-- [Player intent API](PLAYER_API.md)
-- [Runtime decoder switching](feature/player/DECODER_SWITCHING.md)
-
 ## 📄 License
 
 [MIT license](LICENSE)
