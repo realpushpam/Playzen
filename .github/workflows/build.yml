@@ -60,3 +60,7 @@ jobs:
           path: |
             Playzen.apk
             Playzen-32bit.apk
+      - name: Seedha APK download ke liye Release banao
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release create "build-${{ github.run_number }}" Playzen.apk --title "Playzen ${{ github.run_number }}" --notes "Naya build"
