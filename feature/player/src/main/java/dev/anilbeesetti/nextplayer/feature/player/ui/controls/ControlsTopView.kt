@@ -46,6 +46,7 @@ import dev.anilbeesetti.nextplayer.core.ui.components.thenIf
 import dev.anilbeesetti.nextplayer.core.ui.designsystem.NextIcons
 import dev.anilbeesetti.nextplayer.core.ui.extensions.copy
 import dev.anilbeesetti.nextplayer.core.ui.theme.NextPlayerTheme
+import dev.anilbeesetti.nextplayer.feature.player.LocalPlayerAccent
 import dev.anilbeesetti.nextplayer.feature.player.buttons.PlayerButton
 import dev.anilbeesetti.nextplayer.feature.player.model.DecoderMode
 import dev.anilbeesetti.nextplayer.feature.player.model.labelRes
@@ -95,13 +96,13 @@ fun ControlsTopView(
             MediaTitle(
                 title = title,
                 style = MaterialTheme.typography.titleMedium,
-                color = Color.White,
+                color = LocalPlayerAccent.current,
             )
             if (dynamicRangeLabelRes != null) {
                 Text(
                     text = stringResource(dynamicRangeLabelRes),
                     style = MaterialTheme.typography.labelMedium,
-                    color = Color.White,
+                    color = LocalPlayerAccent.current,
                 )
             }
         }
