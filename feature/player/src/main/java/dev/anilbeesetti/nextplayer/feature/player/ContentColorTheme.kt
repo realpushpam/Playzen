@@ -1,12 +1,17 @@
 package dev.anilbeesetti.nextplayer.feature.player
 
+import androidx.compose.animation.animateColorAsState
+import androidx.compose.animation.core.tween
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import coil3.SingletonImageLoader
 import coil3.request.ImageRequest
@@ -18,6 +23,9 @@ import dev.anilbeesetti.nextplayer.core.ui.theme.contentSeedColor
 import dev.anilbeesetti.nextplayer.core.ui.theme.withContentColors
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
+
+/** Color for player titles and icons. White when the video has no usable color. */
+internal val LocalPlayerAccent = compositionLocalOf { Color.White }
 
 /** Colors [content] from the video frame or cover art in [artworkModel]. */
 @Composable
@@ -48,13 +56,19 @@ internal fun ContentColorTheme(artworkModel: Any?, content: @Composable () -> Un
     }
     val base = MaterialTheme.colorScheme
     val colors = remember(base, seed) { seed?.let(base::withContentColors) ?: base }
+    val accent by animateColorAsState(
+        targetValue = if (seed != null) colors.primary else Color.White,
+        animationSpec = tween(durationMillis = 600),
+        label = "playerAccent",
+    )
     MaterialTheme(
         colorScheme = colors,
         typography = MaterialTheme.typography,
         shapes = MaterialTheme.shapes,
         motionScheme = MaterialTheme.motionScheme,
-        content = content,
-    )
+    ) {
+        CompositionLocalProvider(LocalPlayerAccent provides accent, content = content)
+    }
 }
 
 private const val SAMPLE_SIZE = 64
