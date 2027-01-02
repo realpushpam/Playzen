@@ -46,6 +46,7 @@ import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.media3.common.util.UnstableApi
 import androidx.media3.extractor.metadata.Chapter
+import dev.anilbeesetti.nextplayer.feature.player.LocalPlayerAccent
 import dev.anilbeesetti.nextplayer.feature.player.LocalUseMaterialYouControls
 import dev.anilbeesetti.nextplayer.feature.player.state.currentChapterIndex
 
@@ -334,7 +335,7 @@ private fun SimpleSlider(
                         4.dp,
                         shape = CircleShape,
                     )
-                    .background(Color.White)
+                    .background(LocalPlayerAccent.current)
                     .then(
                         other = if (isFocused) {
                             Modifier.border(
