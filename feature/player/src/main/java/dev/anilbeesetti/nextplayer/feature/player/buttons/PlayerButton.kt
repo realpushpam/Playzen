@@ -30,6 +30,7 @@ import androidx.compose.ui.platform.LocalViewConfiguration
 import androidx.compose.ui.unit.dp
 import dev.anilbeesetti.nextplayer.core.common.extensions.isTelevision
 import dev.anilbeesetti.nextplayer.core.ui.components.tvFocusRing
+import dev.anilbeesetti.nextplayer.feature.player.LocalPlayerAccent
 import dev.anilbeesetti.nextplayer.feature.player.LocalUseMaterialYouControls
 import kotlin.time.Duration.Companion.milliseconds
 import kotlinx.coroutines.delay
@@ -81,7 +82,7 @@ fun PlayerButton(
         IconButtonDefaults.filledTonalIconButtonColors()
     } else {
         IconButtonDefaults.iconButtonColors(
-            contentColor = Color.White,
+            contentColor = LocalPlayerAccent.current,
             containerColor = containerColor,
         )
     }
