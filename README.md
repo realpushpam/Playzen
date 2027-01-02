@@ -8,7 +8,7 @@
 
 ![Android](https://img.shields.io/badge/Android-7.0%2B-FF6A3D?logo=android&logoColor=white)
 ![Kotlin](https://img.shields.io/badge/Kotlin-Jetpack%20Compose-FF6A3D?logo=kotlin&logoColor=white)
-![License](https://img.shields.io/badge/License-GPL--3.0-FF6A3D)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
 
 [Features](#-features) · [Formats](#-supported-formats) · [Build](#-build)
 
